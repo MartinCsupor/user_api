@@ -6,4 +6,5 @@
 6. réteg: controller réteg: service hívások definiálása, json response
 7. réteg: routes, app.js, server.js 
 8. réteg: hibakezelő mw, 
-9. réteg: auth, token
+9. réteg: authenticate, authorize mw, auth.service, auth.controller, routes(auth, user), token
+10. réteg: TESZT - postman
