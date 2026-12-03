@@ -3,7 +3,7 @@ const userRepository = require('../repositories/user.repository')
 const AppError = require("../utils/AppError")
 const SALT_ROUND = 10
 
-const pick = (obj, keys) => Object.fromEntries(keys.filter(k => obj(k) !== undefined).map(k => [k, obj[k]]))
+const pick = (obj, keys) => Object.fromEntries(keys.filter(k => obj[k] !== undefined).map(k => [k, obj[k]]))
 
 module.exports = {
     getAll() {
@@ -37,8 +37,8 @@ module.exports = {
         }
 
         if (changes.password) {
-            if (password.length < 6) throw new AppError('A jelszó legalább 6 karakter legyen!', 400)
-            changes.password = await bcrypt.hash(password, SALT_ROUND)
+            if (changes.password.length < 6) throw new AppError('A jelszó legalább 6 karakter legyen!', 400)
+            changes.password = await bcrypt.hash(changes.password, SALT_ROUND)
         }
 
         const user = await userRepository.update(id, changes)
